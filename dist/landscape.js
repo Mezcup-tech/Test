@@ -45,14 +45,14 @@ class Landscape {
         v[i+3]=255;
       }
     }
-    a.putImageData(px,0,row);
+    a.save();a.setTransform(1,0,0,1,0,0);a.putImageData(px,0,row);a.restore();
     const grad=a.createLinearGradient(0,level-36,0,H);
     grad.addColorStop(0,'#805d4900');grad.addColorStop(.4,'#efaa5e25');grad.addColorStop(1,'#19325556');
     a.fillStyle=grad;a.fillRect(0,level-36,W,H-level+36);
     const sea=surface(W,H-level,d);
     sea.drawImage(img,0,water,iw,ih-water,this.ox,0,this.sx*iw,H-level);
     const night=sea.createLinearGradient(0,0,0,H-level);
-    night.addColorStop(0,'#022c5014');night.addColorStop(.35,'#00477835');night.addColorStop(1,'#011e4899');
+    night.addColorStop(0,'#022c500b');night.addColorStop(.35,'#00477822');night.addColorStop(1,'#011e485c');
     sea.fillStyle=night;sea.fillRect(0,0,W,H-level);
     this.reflection=sea.canvas;
     this.snowMap(rng);
@@ -135,7 +135,7 @@ class Landscape {
       const grain=(random()+random()-1)*36;
       v[i]+=grain;v[i+1]+=grain;v[i+2]+=grain;
     }
-    a.putImageData(relief,0,0);
+    a.save();a.setTransform(1,0,0,1,0,0);a.putImageData(relief,0,0);a.restore();
     this.name=name;
   }
   draw(a,age){

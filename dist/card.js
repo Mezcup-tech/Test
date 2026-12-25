@@ -25,7 +25,7 @@
     }}catch{}
   }else{
     form.remove();
-    scene.setAttribute('aria-label','Menton sous la neige. Joyeux Noël, '+who+' !');
+    scene.setAttribute('aria-label','Menton sous la neige, le Père Noël traverse le ciel en traîneau. Joyeux Noël, '+who+' !');
   }
   const ctx=scene.getContext('2d',{alpha:false});
   let W,H,angle=0,stamp=0,t=0,last=0,drag=null,virtual=null,quake=0,loading=0;
@@ -104,7 +104,8 @@
     const level=H*(wide ? .505 : .477);
     const land=new Landscape(W,H,d,img,wide,level,name),fluid=new Fluid(W,H,level);
     const ice=new Ice(W,H,d,fluid,land),sea=new Sea(W,H,d,fluid,land),snow=new Snow(W,H,reduced.matches);
-    simulation={land,fluid,ice,sea,snow};
+    simulation?.sea.lens?.dispose();
+    simulation={land,fluid,ice,sea,snow,sleigh:new Sleigh(W,H)};
     still=0;last=0;
     if(!stamp){stamp=requestAnimationFrame(frame);setTimeout(dismiss,reduced.matches?4200:6700)}
   }
@@ -141,6 +142,7 @@
     const p=point(e),{ice,fluid}=simulation;
     drag={id:e.pointerId,x:p.x,y:p.y,px:p.x,py:p.y,last:e.timeStamp,moved:false};
     ice.breakAt(p.x,p.y,reduced.matches?.52:1);
+    simulation.sea.ripple(p.x,p.y,reduced.matches?3:7);
     fluid.stir(p.x,p.y,25,-H*(reduced.matches?.23:.78),Math.min(W,H)*.23);still=0;
   });
   scene.addEventListener('pointermove',e=>{
@@ -205,7 +207,8 @@
       sea.update(dt,m);ice.update(dt,t,m);snow.step(dt,t,m,fluid,ice,sea);
     }
     slowTime+=elapsed*(reduced.matches?.13:1);
-    land.draw(ctx,t);sea.draw(ctx,slowTime,m,still>1);ice.draw(ctx);snow.draw(ctx);
+    land.draw(ctx,t);simulation.sleigh.draw(ctx,t,reduced.matches);
+    sea.draw(ctx,slowTime,m,still>1);ice.draw(ctx);snow.draw(ctx);
     if(!scene.style.visibility)scene.style.visibility="visible";
     if(!who)form.classList.toggle('quiet',!!drag?.moved||Math.abs(m.gx)>.45||m.gy<.65||m.shake>.36);
   }

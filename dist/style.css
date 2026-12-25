@@ -10,7 +10,7 @@ html,body{margin:0;position:fixed;inset:0;overflow:hidden;background:#082c5a;col
 #scene:active{cursor:grabbing}
 #scene:focus-visible{outline:2px solid #fff9;outline-offset:-3px}
 #hint,#sender{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap;user-select:none;-webkit-user-select:none}
-#hint{top:max(calc(env(safe-area-inset-top) + 18px),5.5%);padding:10px 20px 10px 16px;gap:10px;border-radius:60px;font-size:15px;letter-spacing:.01em;color:white;background:rgba(9,39,77,.46);border:1px solid #edffff4a;box-shadow:0 3px 20px #06184218;backdrop-filter:blur(8px);pointer-events:none;transition:opacity 1.1s}
+#hint{bottom:max(calc(env(safe-area-inset-bottom) + 105px),calc(4.5% + 88px));padding:10px 20px 10px 16px;gap:10px;border-radius:60px;font-size:15px;letter-spacing:.01em;color:white;background:rgba(9,39,77,.46);border:1px solid #edffff4a;box-shadow:0 3px 20px #06184218;backdrop-filter:blur(8px);pointer-events:none;transition:opacity 1.1s}
 #hint.fade{opacity:0}
 #hint svg{color:#fff3d4}
 #phone,.touch #hand{display:none}
