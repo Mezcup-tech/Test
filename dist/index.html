@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#062e63">
+  <meta name="version" content="local-menton-01">
+  <meta name="description" content="Une carte de Noël sous la neige, au bord de la Méditerranée.">
+  <meta name="referrer" content="no-referrer">
+  <title>Noël à Menton</title>
+  <link rel="icon" type="image/svg+xml" href="assets/crystal.svg?v=local-menton-01">
+  <link rel="stylesheet" href="style.css?v=local-menton-01">
+  <script defer src="fluid.js?v=local-menton-01"></script>
+  <script defer src="motion.js?v=local-menton-01"></script>
+  <script defer src="landscape.js?v=local-menton-01"></script>
+  <script defer src="sea.js?v=local-menton-01"></script>
+  <script defer src="ice.js?v=local-menton-01"></script>
+  <script defer src="snow.js?v=local-menton-01"></script>
+  <script defer src="card.js?v=local-menton-01"></script>
+</head>
+<body>
+  <main id="card">
+    <canvas id="scene" tabindex="0" role="img" aria-describedby="help" aria-label="Menton sous la neige, au bord de la Méditerranée."></canvas>
+    <p id="help" class="sr">Inclinez le téléphone ou faites glisser la carte pour déplacer la mer. Au clavier, utilisez les flèches pour incliner la carte, et la barre d’espace pour la secouer. Touchez la glace pour la briser.</p>
+    <div id="hint" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <g id="phone"><g transform="rotate(18,16,16)"><rect x="10" y="5" width="12" height="22" rx="2.6"/><path d="M15 24h2"/></g><path d="M4 13q.3-5.3 5-9m14 24q4.7-3.7 5-9"/></g>
+        <g id="hand"><path d="M12 19v-8a2 2 0 0 1 4 0v6-1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4c0 3-2 5-3 7H14c-2-2-5-7-7-9-1.6-2 .2-4 2-3l3 2Z"/><path d="m6 3-3 3 3 3M3 6h21m-3-3 3 3-3 3"/></g>
+      </svg>
+      <span></span>
+    </div>
+    <form id="sender" hidden autocomplete="off">
+      <label for="name" aria-label="Prénom du destinataire">
+        <svg viewBox="0 0 36 32" width="32" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="7" width="28" height="20" rx="3.2"/>
+          <path d="m4 9 11 9q2 1.5 4 0l11-9M4.6 25l9-8.3M29.5 25l-9-8.3"/>
+          <path d="M17 22c-2-1.6-6-4.1-6-7.2 0-3.2 4.1-4.5 6-1.5 1.9-3 6-1.7 6 1.5 0 3.1-4 5.6-6 7.2Z" fill="currentColor" stroke="#163958" stroke-width="1.3"/>
+          <path d="M30 0q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4" fill="currentColor" stroke="none"/>
+        </svg>
+      </label>
+      <input id="name" placeholder="Prénom du destinataire" aria-label="Prénom du destinataire, 24 caractères maximum" enterkeyhint="done" autocapitalize="words" spellcheck="false" required>
+      <button type="submit">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="chain" d="M10 13.9a4.8 4.8 0 0 0 7.3.3l3.2-3.2a5 5 0 0 0-7.1-7.1L11.6 5.7M14 10.1a4.8 4.8 0 0 0-7.3-.3L3.5 13a5 5 0 0 0 7.1 7.1l1.8-1.8"/>
+          <path class="check" d="m4 12 5 5L20 6"/>
+        </svg>
+        <span>Copier le lien</span>
+      </button>
+      <output role="status" aria-live="polite"></output>
+      <input id="url" aria-label="Lien de la carte à copier" readonly hidden>
+    </form>
+  </main>
+  <noscript>Activez JavaScript pour découvrir la carte de Noël.</noscript>
+</body>
+</html>
